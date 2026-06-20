@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - Expense Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 25%, #1e3a6f 50%, #2a4a8a 75%, #3a5a9a 100%);
+            color: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px 0;
+            position: relative;
+            /*overflow-x: hidden;*/
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(67, 97, 238, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(76, 201, 240, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(58, 12, 163, 0.04) 0%, transparent 40%);
+            z-index: 0;
+        }
+
+        .navbar-light-glass {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+        }
+
+        .navbar-brand i {
+            color: #4361ee;
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(67, 97, 238, 0.08);
+            padding: 35px;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover { transform: translateY(-4px); }
+
+        .form-control-light {
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(67, 97, 238, 0.15) !important;
+            border-radius: 14px !important;
+            padding: 14px 18px !important;
+            color: #1a1a2e !important;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-light::placeholder {
+            color: #a0a0b8;
+        }
+
+        .form-control-light:focus {
+            border-color: #4361ee !important;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.10) !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .form-select-light {
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(67, 97, 238, 0.15) !important;
+            border-radius: 14px !important;
+            padding: 14px 18px !important;
+            color: #1a1a2e !important;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select-light:focus {
+            border-color: #4361ee !important;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.10) !important;
+        }
+
+        .form-label {
+            color: #4a4a6a;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary-light {
+            background: linear-gradient(135deg, #2a4a8a, #1e3a6f);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            color: #fff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-light::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(67, 97, 238, 0.30);
+            color: #fff;
+        }
+
+        .btn-primary-light:hover::before { left: 100%; }
+        .btn-primary-light:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .btn-danger-light {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: none;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger-light:hover { transform: scale(1.05); color: #fff; }
+
+        .btn-outline-light-glass {
+            background: transparent;
+            border: 1px solid rgba(67, 97, 238, 0.20);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #4a4a6a;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-light-glass:hover {
+            background: rgba(67, 97, 238, 0.05);
+            border-color: #4361ee;
+            color: #4361ee;
+            transform: translateY(-2px);
+        }
+
+        .preview-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 12px;
+            border: 1px solid rgba(67, 97, 238, 0.15);
+            padding: 4px;
+        }
+
+        .btn-remove-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+        }
+
+        .alert-light {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(67, 97, 238, 0.10);
+            border-radius: 12px;
+            color: #1a1a2e;
+            padding: 12px 16px;
+        }
+
+        .alert-success-light {
+            background: rgba(46, 204, 113, 0.08);
+            border-color: rgba(46, 204, 113, 0.12);
+            color: #27ae60;
+        }
+
+        .alert-danger-light {
+            background: rgba(231, 76, 60, 0.08);
+            border-color: rgba(231, 76, 60, 0.15);
+            color: #c0392b;
+        }
+
+        .text-muted-light { color: #6c6c8a; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in { animation: fadeUp 0.6s ease forwards; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-light-glass navbar-expand">
+        <div class="container">
+            <span class="navbar-brand"><i class="fas fa-plus-circle me-2"></i>Add Expense</span>
+            <div>
+                <a href="/dashboard" class="btn-outline-light-glass btn-sm me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Dashboard
+                </a>
+                <button onclick="logout()" class="btn-danger-light btn-sm"><i class="fas fa-sign-out-alt me-1"></i>Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 position-relative" style="z-index:1;">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="glass-card animate-in">
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold" style="color: #1a1a2e;">
+                            <i class="fas fa-pen me-2" style="color: #4361ee;"></i>Enter Expense Details
+                        </h4>
+                    </div>
+
+                    <div id="successMsg" class="alert-light alert-success-light d-none"></div>
+                    <div id="errorMsg" class="alert-light alert-danger-light d-none"></div>
+
+                    <form id="expenseForm" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-dollar-sign me-1"></i>Amount ($)</label>
+                            <input type="number" step="0.01" id="amount" class="form-control form-control-light" required placeholder="0.00">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-tag me-1"></i>Category</label>
+                            <select id="categoryId" class="form-select form-select-light" required>
+                                <option value="1">🍔 Food & Dining</option>
+                                <option value="2">🚗 Transport</option>
+                                <option value="3">🎬 Entertainment</option>
+                                <option value="4">🛍️ Shopping</option>
+                                <option value="5">💡 Bills & Utilities</option>
+                                <option value="6">🏥 Healthcare</option>
+                                <option value="7">📚 Education</option>
+                                <option value="8">📦 Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-calendar me-1"></i>Date</label>
+                            <input type="date" id="expenseDate" class="form-control form-control-light">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-sticky-note me-1"></i>Note (Optional)</label>
+                            <textarea id="note" class="form-control form-control-light" rows="2" placeholder="e.g., Lunch with friends, Bus ticket..."></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-image me-1"></i>Receipt Image (Optional)</label>
+                            <input type="file" id="receiptImage" class="form-control form-control-light" accept="image/*">
+                            <div id="imagePreview" class="mt-2" style="display:none;">
+                                <div class="preview-container">
+                                    <img id="previewImage" class="preview-image" src="">
+                                    <button type="button" onclick="removeImage()" class="btn btn-sm btn-danger btn-remove-image">✕</button>
+                                </div>
+                            </div>
+                            <div class="text-muted-light mt-1" style="font-size: 0.8rem;">Upload a photo of your receipt (optional)</div>
+                        </div>
+
+                        <button type="submit" class="btn-primary-light" id="submitBtn"><i class="fas fa-save me-2"></i>Save Expense</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+
+        document.getElementById('receiptImage').addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('previewImage').src = event.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        function removeImage() {
+            document.getElementById('receiptImage').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+
+        document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('amount').value);
+            if (amount <= 0) { showError('Amount must be greater than 0'); return; }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+
+            let receiptUrl = null;
+            const receiptFile = document.getElementById('receiptImage').files[0];
+            if (receiptFile) {
+                try {
+                    const formData = new FormData();
+                    formData.append('receipt', receiptFile);
+                    const uploadRes = await fetch('/api/upload-receipt', { method: 'POST', body: formData });
+                    const uploadData = await uploadRes.json();
+                    if (uploadData.success) receiptUrl = uploadData.imageUrl;
+                    else { showError('Failed to upload receipt'); submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Expense'; return; }
+                } catch (err) { showError('Error uploading receipt'); submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Expense'; return; }
+            }
+
+            const expenseData = {
+                amount: amount,
+                categoryId: document.getElementById('categoryId').value,
+                expenseDate: document.getElementById('expenseDate').value,
+                note: document.getElementById('note').value,
+                receiptUrl: receiptUrl
+            };
+
+            const response = await fetch('/api/expenses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(expenseData)
+            });
+            const data = await response.json();
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Expense';
+
+            if (data.success) {
+                showSuccess('Expense added successfully! Redirecting...');
+                document.getElementById('expenseForm').reset();
+                document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('imagePreview').style.display = 'none';
+                setTimeout(() => window.location.href = '/expenses', 1500);
+            } else {
+                showError(data.message);
+            }
+        });
+
+        function showSuccess(msg) {
+            const div = document.getElementById('successMsg');
+            div.textContent = msg;
+            div.classList.remove('d-none');
+            setTimeout(() => div.classList.add('d-none'), 2500);
+        }
+
+        function showError(msg) {
+            const div = document.getElementById('errorMsg');
+            div.textContent = msg;
+            div.classList.remove('d-none');
+            setTimeout(() => div.classList.add('d-none'), 3000);
+        }
+
+        async function logout() {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
+        }
+    </script>
+</body>
+</html>
