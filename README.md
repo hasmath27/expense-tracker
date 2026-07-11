@@ -1,6 +1,4 @@
 ---
-
-```markdown
 # 💰 Expense Tracker
 
 A cloud-based expense tracking application to manage daily spending, set budgets, and track expenses.
